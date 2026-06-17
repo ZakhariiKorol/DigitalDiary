@@ -19,6 +19,19 @@ public class DiaryController {
     // Tracks if entries list is visible
     private boolean isListVisible = false;
     
+    // Style buttons
+    private final String defaultGreenButton = "";
+    private final String enteredGreenButton = "";
+    private final String pressedGreenButton = "";
+    
+    private final String defaultBlueButton = "";
+    private final String enteredBlueButton = "";
+    private final String pressedBlueButton = "";
+    
+    private final String defaultRedButton = "";
+    private final String enteredRedButton = "";
+    private final String pressedRedButton = "";
+    
     // Constructor initializes UI components and sets up event handlers.
     public DiaryController() {
         diaryTextArea = new TextArea();
