@@ -20,17 +20,83 @@ public class DiaryController {
     private boolean isListVisible = false;
     
     // Style buttons
-    private final String defaultGreenButton = "";
-    private final String enteredGreenButton = "";
-    private final String pressedGreenButton = "";
+    private final String defaultGreenButton = 
+            "-fx-background-color: #2ECC71;" +
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-padding: 10 20;" +
+            "-fx-background-radius: 10;" +
+            "-fx-cursor: hand;";
+    private final String enteredGreenButton = 
+            "-fx-background-color: #3DDB84;" +
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-padding: 10 20;" +
+            "-fx-background-radius: 10;" +
+            "-fx-cursor: hand;" +
+            "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 2);";
+    private final String pressedGreenButton = 
+            "-fx-background-color: #27AE60;" +
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-padding: 10 20;" +
+            "-fx-background-radius: 10;" +
+            "-fx-cursor: hand";
     
-    private final String defaultBlueButton = "";
-    private final String enteredBlueButton = "";
-    private final String pressedBlueButton = "";
+    private final String defaultBlueButton = 
+            "-fx-background-color: #3498DB;" +
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-padding: 10 20;" +
+            "-fx-background-radius: 10;" +
+            "-fx-cursor: hand;";
+    private final String enteredBlueButton = 
+            "-fx-background-color: #5DADE2;" +
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-padding: 10 20;" +
+            "-fx-background-radius: 10;" +
+            "-fx-cursor: hand;" +
+            "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 2);";
+    private final String pressedBlueButton = 
+            "-fx-background-color: #2E86C1;" +
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-padding: 10 20;" +
+            "-fx-background-radius: 10;" +
+            "-fx-cursor: hand;";
     
-    private final String defaultRedButton = "";
-    private final String enteredRedButton = "";
-    private final String pressedRedButton = "";
+    private final String defaultRedButton = 
+            "-fx-background-color: #E74C3C;" +
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-padding: 10 20;" +
+            "-fx-background-radius: 10;" +
+            "-fx-cursor: hand;";
+    private final String enteredRedButton = 
+            "-fx-background-color: #EC7063;" +
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-padding: 10 20;" +
+            "-fx-background-radius: 10;" +
+            "-fx-cursor: hand;" +
+            "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 2);";
+    private final String pressedRedButton = 
+            "-fx-background-color: #CB4335;" +
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-padding: 10 20;" +
+            "-fx-background-radius: 10;" +
+            "-fx-cursor: hand;";
     
     // Constructor initializes UI components and sets up event handlers.
     public DiaryController() {
@@ -41,38 +107,15 @@ public class DiaryController {
         entriesList.setStyle("-fx-border-color: gray; -fx-border-radius: 5; -fx-padding: 5;");
         entriesList.setVisible(false); //Hide list of entries initially
         
-        // Initialize buttons with text
+        // Initialize buttons
         saveButton = new Button("Save Entry");
         viewButton = new Button("View Entry");
         deleteButton = new Button("Delete Entry");
         
         // Style buttons
-        saveButton.setStyle(
-                "-fx-background-color: #2ECC71;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand;");
-        viewButton.setStyle(
-                "-fx-background-color: #3498DB;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand;"
-        );
-        deleteButton.setStyle(
-                "-fx-background-color: #E74C3C;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand;"
-        );
+        saveButton.setStyle(defaultGreenButton);
+        viewButton.setStyle(defaultBlueButton);
+        deleteButton.setStyle(defaultRedButton);
         
         // Set button actions
         saveButton.setOnAction(e -> saveEntry());
@@ -81,136 +124,37 @@ public class DiaryController {
         
         // Visual for buttons
         saveButton.setOnMouseEntered(e -> 
-        saveButton.setStyle(
-                "-fx-background-color: #3DDB84;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand;" +
-                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 2);"));
+        saveButton.setStyle(enteredGreenButton));
         saveButton.setOnMouseExited(e ->
-        saveButton.setStyle(
-                "-fx-background-color: #2ECC71;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand;"
-        ));
+        saveButton.setStyle(defaultGreenButton));
         
         saveButton.setOnMousePressed(e ->
-        saveButton.setStyle(
-                "-fx-background-color: #27AE60;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand"
-        ));
+        saveButton.setStyle(pressedGreenButton));
         
         saveButton.setOnMouseReleased(e ->
-        saveButton.setStyle(
-                "-fx-background-color: #3DDB84;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand;" +
-                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 2);"
-        ));
+        saveButton.setStyle(enteredGreenButton));
         
         viewButton.setOnMouseEntered(e -> 
-        viewButton.setStyle(
-                "-fx-background-color: #5DADE2;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand;" +
-                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 2);"));
+        viewButton.setStyle(enteredBlueButton));
         viewButton.setOnMouseExited(e ->
-        viewButton.setStyle(
-                "-fx-background-color: #3498DB;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand;"));
+        viewButton.setStyle(defaultBlueButton));
         
         viewButton.setOnMousePressed(e ->
-        viewButton.setStyle(
-                "-fx-background-color: #2E86C1;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand;"
-        ));
+        viewButton.setStyle(pressedBlueButton));
         
         viewButton.setOnMouseReleased(e ->
-        viewButton.setStyle(
-                "-fx-background-color: #5DADE2;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand;" +
-                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 2);"
-        ));
+        viewButton.setStyle(enteredBlueButton));
         
         deleteButton.setOnMouseEntered(e -> 
-        deleteButton.setStyle(
-                "-fx-background-color: #EC7063;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand;" +
-                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 2);"
-        ));
+        deleteButton.setStyle(enteredRedButton));
         deleteButton.setOnMouseExited(e ->
-        deleteButton.setStyle(
-                "-fx-background-color: #E74C3C;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand;"
-        ));
+        deleteButton.setStyle(defaultRedButton));
         
         deleteButton.setOnMousePressed(e ->
-        deleteButton.setStyle(
-                "-fx-background-color: #CB4335;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand;"
-        ));
+        deleteButton.setStyle(pressedRedButton));
         
         deleteButton.setOnMouseReleased(e ->
-        deleteButton.setStyle(
-                "-fx-background-color: #EC7063;" +
-                "-fx-text-fill: white;" +
-                "-fx-font-size: 14px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10 20;" +
-                "-fx-background-radius: 10;" +
-                "-fx-cursor: hand;" +
-                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 2);"
-        ));
+        deleteButton.setStyle(enteredRedButton));
         
         // Arrange UI elements inside a vertical layout
         layout = new VBox(10, diaryTextArea, saveButton, viewButton, deleteButton, entriesList);
